@@ -11,7 +11,8 @@ allowing authenticated admins to view scanned source documents.
 from fastapi import APIRouter, Depends, Query, HTTPException, Request
 from fastapi.responses import Response, RedirectResponse
 from sqlalchemy.orm import Session
-from jose import JWTError, jwt
+import jwt
+from jwt import PyJWTError
 
 from ..database import get_db
 from .. import models, security
@@ -34,7 +35,7 @@ def get_admin_from_query(request: Request, db: Session = Depends(get_db)) -> mod
         role = payload.get("role")
         if role != "admin":
              raise HTTPException(status_code=403, detail="Admin access required")
-    except (JWTError, ValueError, TypeError):
+    except (PyJWTError, ValueError, TypeError):
         raise HTTPException(status_code=401, detail="Invalid token")
 
     user = db.query(models.User).filter(models.User.id == user_id).first()

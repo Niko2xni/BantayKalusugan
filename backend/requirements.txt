@@ -6,7 +6,7 @@ uvicorn[standard]==0.41.0
 pydantic==2.12.5
 email-validator==2.3.0
 python-dotenv==1.2.2
-python-multipart==0.0.22
+python-multipart>=0.0.31
 
 # Database and migrations
 SQLAlchemy==2.0.48
@@ -14,7 +14,7 @@ alembic==1.18.4
 psycopg2-binary==2.9.11
 
 # Authentication and security
-python-jose[cryptography]==3.3.0
+PyJWT>=2.10.0
 passlib[bcrypt]==1.7.4
 bcrypt==3.2.2
 
