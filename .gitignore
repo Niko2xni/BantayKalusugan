@@ -5,3 +5,4 @@ dist/
 .vscode/
 package-lock.json
 settings.json
+.venv/
