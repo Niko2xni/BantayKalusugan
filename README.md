@@ -121,22 +121,30 @@ From `backend/` with the virtual environment activated:
 
 # Seed database with sample patients, vitals, and records for demo:
 ..\.venv\Scripts\python.exe seed_database.py
+
+# Optional seed flags:
+# ..\.venv\Scripts\python.exe seed_database.py --count 3
+# ..\.venv\Scripts\python.exe seed_database.py --reset
+# ..\.venv\Scripts\python.exe seed_database.py --dry-run
 ```
 
 ## 6. Verification and Testing
 
-Backend tests:
+From the repository root, run backend tests:
 
 ```powershell
 Set-Location .\backend
 ..\.venv\Scripts\python.exe -m pytest -q tests
+Set-Location ..
 ```
 
-Frontend checks:
+From the repository root, run frontend checks:
 
 ```powershell
 Set-Location .\frontend
 npm run lint
-npm run test -- --run
+npm run test
+npm run test:watch
 npm run build
+npm run preview
 ```

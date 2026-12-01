@@ -62,6 +62,11 @@ alembic upgrade head
 
 # Seed database with sample patients and vitals:
 ..\.venv\Scripts\python.exe seed_database.py
+
+# Optional seed flags:
+# ..\.venv\Scripts\python.exe seed_database.py --count 3
+# ..\.venv\Scripts\python.exe seed_database.py --reset
+# ..\.venv\Scripts\python.exe seed_database.py --dry-run
 ```
 
 Start the backend server:
@@ -69,6 +74,8 @@ Start the backend server:
 ```powershell
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+*(For local-only access on `127.0.0.1:8000`, `uvicorn app.main:app --reload` is sufficient.)*
 
 Backend URLs:
 
